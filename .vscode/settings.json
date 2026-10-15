@@ -1,0 +1,7 @@
+{
+    "files.exclude": {
+        "**/a.out": true,
+        "**/*.dSYM":true
+    },
+    "chat.disableAIFeatures": true
+}
