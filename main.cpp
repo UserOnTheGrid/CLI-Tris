@@ -3,7 +3,11 @@
 #include <chrono>
 #include <thread>
 
+#include "GameArea.h"
+
 using namespace std;
+
+static GameArea GAME_AREA;
 
 int main(int argc, char * argv[]) {
 	// initscr();
@@ -14,34 +18,11 @@ int main(int argc, char * argv[]) {
 	// wrefresh(win);
 	// mvwprintw(win, 1, 1, "This is one window");
 	// wrefresh(win);
-	
-	// WINDOW *win2 = newwin(15, 30, 0, 40);
-	// refresh();
-	// box(win2, 0, 0);
-	// mvwprintw(win2, 0, 1, "Hello again!");
-	// wrefresh(win2);
-	// mvwprintw(win2, 1, 1, "This is another window");
-	// wrefresh(win2);
 	// getch();
 	// endwin();
 
-	int n;
-	initscr();
-	raw();
-	keypad(stdscr, TRUE);
-	//noecho();
-
-	while((n = getch()) != '#'){
-		switch(n){
-			case KEY_UP: cout << "Up" << endl; break;
-			case KEY_DOWN: cout << "Down" << endl; break;
-			case KEY_LEFT: cout << "Left" << endl; break;
-			case KEY_RIGHT: cout << "Right" << endl; break;
-			default: break;
-		}
-	}
-	refresh();
-	getch();
-	endwin();
+	
+	GAME_AREA.Render();
+	//endwin();
 	return 0;
 }
