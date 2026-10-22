@@ -3,8 +3,9 @@
         "**/a.out": true,
         "**/*.dSYM":true
     },
-    "chat.disableAIFeatures": false,
+    "chat.disableAIFeatures": true,
     "cSpell.words": [
-        "Tetromino"
+        "Tetromino",
+        "Tris"
     ]
 }

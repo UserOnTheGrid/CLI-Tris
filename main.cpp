@@ -2,8 +2,10 @@
 #include <ncurses.h>
 #include <chrono>
 #include <thread>
+#include <array>
 
 #include "GameArea.h"
+#include "Tetromino.h"
 
 using namespace std;
 
@@ -20,9 +22,13 @@ int main(int argc, char * argv[]) {
 	// wrefresh(win);
 	// getch();
 	// endwin();
-
-	
+	Tetromino* sample = new Tetromino('T', {-1, 0, 1, 0, 0, -1});
+	GAME_AREA.SpawnTetromino(sample);
 	GAME_AREA.Render();
-	//endwin();
+	delete sample;
+	sample = NULL;
+	getch();
+	endwin();
+	
 	return 0;
 }

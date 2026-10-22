@@ -1,18 +1,37 @@
 #pragma once
+#include <iostream>
+#include <array>
+
+using namespace std;
 
 class Tetromino{
     public:
-        Tetromino(char n, float[3], float[3], float[3]);
+        Tetromino(char n, array<array<float, 2>, 3> c);
+
+        void SetCoordinates(int b, float x, float y) {
+            _coordinates[b][0] = x;
+            _coordinates[b][1] = y; 
+        };
+
+        array<float, 2> GetBlockCoordinates(int n){ 
+            try{
+                if(n < 0 || n > 3){
+                    throw n;
+                }
+                return _coordinates[n];
+            } catch (int n) {
+                cerr << "ERROR: Tetrominos must have 4 blocks but index " << n << " is referenced." << endl;
+            }
+            
+        
+        };
+        
+        char GetName() { return _name; };
+        char GetColor() { return _color; };
     private:
         char _name = 'L';
         char _color = 'R';
-        Transform _children[3];
-};
-
-struct Transform{
-    float x = 0.0;
-    float y = 0.0;
-
-    // Left = Counter-Clockwise, Right = Clockwise
-    int rotation = 0; // Quadrants of rotation: 0-3 (Corresponds to Quadrants I (+, +), II (-, +), III (-, -), IV (+, -))
+        array<array<float, 2>, 4> _coordinates; // First index - Current Block; Second index - (x,y) coordinates
+        // Origin is the first block at index 0, and the other 3 blocks are children of it
+        u_int8_t rotation = 0; // Number of rotation sprites: 4
 };
