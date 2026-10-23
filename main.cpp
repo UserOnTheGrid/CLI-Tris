@@ -25,6 +25,10 @@ int main(int argc, char * argv[]) {
 	Tetromino* sample = new Tetromino('T', {-1, 0, 1, 0, 0, -1});
 	GAME_AREA.SpawnTetromino(sample);
 	GAME_AREA.Render();
+	getch();
+	
+	sample->Down();
+	GAME_AREA.Render();
 	delete sample;
 	sample = NULL;
 	getch();

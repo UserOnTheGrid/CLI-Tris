@@ -8,6 +8,24 @@ class Tetromino{
     public:
         Tetromino(char n, array<array<float, 2>, 3> c);
 
+        void Down(){
+            for(int b = 0; b < _coordinates.size(); b++){
+                _coordinates[b][1] -= 1;
+            }
+        }
+
+        void Left(){
+            for(int b = 0; b < _coordinates.size(); b++){
+                _coordinates[b][0] -= 1;
+            }
+        }
+
+        void Right(){
+            for(int b = 0; b < _coordinates.size(); b++){
+                _coordinates[b][0] += 1;
+            }
+        }
+
         void SetCoordinates(int b, float x, float y) {
             _coordinates[b][0] = x;
             _coordinates[b][1] = y; 

@@ -29,8 +29,8 @@ GameArea::GameArea(){
 }
 
 void GameArea::Render(){
-    for(int c = height - 1; c >= 0; c--){
-        for(int r = width - 1; r >= 0; r--){
+    for(int c = 0; c < height; c++){
+        for(int r = 0; r < width; r++){
             PrintGridBlock(r, c);
         }
     }
@@ -39,7 +39,7 @@ void GameArea::Render(){
 
 void GameArea::PrintGridBlock(int r, int c){
     int cp = 0;
-    switch(playGrid[r][c]){
+    switch(playGrid[r][height - c - 1]){
         case 'O':
             cp = 1;
             break;
@@ -65,7 +65,7 @@ void GameArea::PrintGridBlock(int r, int c){
             break;
     }
     wattron(gameWindow, COLOR_PAIR(cp));
-    mvwprintw(gameWindow, c + 1, r + 1, "%c", playGrid[r][c]); // With literal characters
+    mvwprintw(gameWindow, c + 1, r + 1, "%c", playGrid[r][height - c - 1]); // With literal characters
     //mvwprintw(gameWindow, c + 1, r + 1, " "); // Without characters
     wattroff(gameWindow, COLOR_PAIR(cp));
 }
