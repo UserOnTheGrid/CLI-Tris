@@ -11,13 +11,21 @@ using namespace std;
 class GameArea {
     public:
         GameArea();
+        ~GameArea();
         void Render();
+        void Update();
         void PrintGridBlock(int r, int c);
-        void SpawnTetromino(Tetromino*& t);
+        void SpawnTetromino();
+        void MoveTetrominoDown();
+
+        void SetActiveTetromino(Tetromino*& t){ _activeTetromino = t; };
     private:
         int width = 10;
         int height = 20;
         int _spawnPoint[2] = {4, 18};
-        vector<string> playGrid = vector<string>(width);
+        int _currGameSpeed = 500;
+        Tetromino* _activeTetromino;
+        vector<Tetromino*> _storedTetrominos;
+        vector<string> playGrid;
         WINDOW *gameWindow;
 };

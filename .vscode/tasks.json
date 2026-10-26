@@ -11,6 +11,7 @@
                 "-g",
                 "${workspaceFolder}/*.cpp",
                 "-lncurses",
+                "-fsanitize=address",
                 "-o",
                 "${workspaceFolder}/a.out"
             ]

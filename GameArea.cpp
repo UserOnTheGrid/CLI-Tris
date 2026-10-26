@@ -1,4 +1,8 @@
 #include "GameArea.h"
+#include <thread>
+#include <chrono>
+
+using namespace std;
 
 GameArea::GameArea(){
     for(int r = 0; r < width; r++){
@@ -7,8 +11,9 @@ GameArea::GameArea(){
             //col += to_string(r);
             col += "-";
         }
-        playGrid[r] = col;
+        playGrid.push_back(col);
     }
+    /*
     initscr();
     if(has_colors() == FALSE) {
         endwin();
@@ -26,6 +31,20 @@ GameArea::GameArea(){
     gameWindow = newwin(height+2, width+2, 0, 0);
     box(gameWindow, 0, 0);
     refresh();
+    */
+}
+
+GameArea::~GameArea(){
+    _activeTetromino = NULL;
+    for(Tetromino* t : _storedTetrominos){
+        delete t;
+        t = NULL;
+    }
+    _storedTetrominos.clear();
+    for(string& c : playGrid){
+        c = "";
+    };
+    playGrid.clear();
 }
 
 void GameArea::Render(){
@@ -35,6 +54,16 @@ void GameArea::Render(){
         }
     }
     wrefresh(gameWindow);
+}
+
+void GameArea::Update(){
+    while(_activeTetromino->GetBlockCoordinates(0)[1] > 0 || _activeTetromino->GetBlockCoordinates(1)[1] > 0 || _activeTetromino->GetBlockCoordinates(2)[1] > 0 || _activeTetromino->GetBlockCoordinates(3)[1] > 0){
+        //thread RenderGraphics(&GameArea::Render, this);
+        //RenderGraphics.join();
+        //Render();
+        this_thread::sleep_for(chrono::milliseconds(_currGameSpeed));
+        MoveTetrominoDown();
+    }
 }
 
 void GameArea::PrintGridBlock(int r, int c){
@@ -70,14 +99,32 @@ void GameArea::PrintGridBlock(int r, int c){
     wattroff(gameWindow, COLOR_PAIR(cp));
 }
 
-void GameArea::SpawnTetromino(Tetromino*& t){
+void GameArea::SpawnTetromino(){
     //int c1x = _spawnPoint[0] - t->GetChild(0).coordinates.x;
     
-    t->SetCoordinates(0, _spawnPoint[0], _spawnPoint[1]);
-    playGrid[_spawnPoint[0]][_spawnPoint[1]] = t->GetColor();
+    _activeTetromino->SetCoordinates(0, _spawnPoint[0], _spawnPoint[1]);
+    playGrid[_spawnPoint[0]][_spawnPoint[1]] = _activeTetromino->GetColor();
     for(int i = 1; i < 4; i++){
-        t->SetCoordinates(i, t->GetBlockCoordinates(i)[0] + _spawnPoint[0], t->GetBlockCoordinates(i)[1] + _spawnPoint[1]);
-        playGrid[t->GetBlockCoordinates(i)[0]][t->GetBlockCoordinates(i)[1]] = t->GetColor();
+        _activeTetromino->SetCoordinates(i, _activeTetromino->GetBlockCoordinates(i)[0] + _spawnPoint[0], _activeTetromino->GetBlockCoordinates(i)[1] + _spawnPoint[1]);
+        playGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+    }
+
+}
+
+void GameArea::MoveTetrominoDown(){
+    // Store the Tetromino's current position, remove the blocks from the game grid, move the Tetromino's position down one space, and print the blocks in the new position
+    float _currX; float _currY;
+    for(int i = 0; i < 4; i++){
+        _currX = _activeTetromino->GetBlockCoordinates(i)[0];
+        _currY = _activeTetromino->GetBlockCoordinates(i)[1];
+
+        playGrid[_currX][_currY] = '-';
+    }
+
+    _activeTetromino->Down();
+
+    for(int i = 0; i < 4; i++){
+        playGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
     }
 
 }
