@@ -18,12 +18,18 @@ class GameArea {
         void Update();
         void PrintGridBlock(int r, int c);
         void SpawnTetromino();
+        void InputDirections();
+
+        void MoveTetrominoLeft();
+        void MoveTetrominoRight();
         void MoveTetrominoDown();
 
         void SetActiveTetromino(Tetromino*& t){ _activeTetromino = t; };
 
         bool CheckTetrominoCollision(Tetromino*& t);
-        bool CheckBlockCollision(array<float, 2>);
+        bool CheckBlockCollision(array<float, 2> c);
+        bool CheckXCollision(array<float, 2> c);
+        bool CheckYCollision(array<float, 2> c);
     private:
         int width = 10;
         int height = 20;
