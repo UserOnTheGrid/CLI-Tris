@@ -7,13 +7,16 @@ using namespace std;
 GameArea::GameArea(){
     for(int r = 0; r < width; r++){
         string col = "";
+        //vector<char> col;
         for(int c = 0; c < height; c++){
             //col += to_string(r);
             col += "-";
+            //playGrid.back().push_back('-');
         }
         playGrid.push_back(col);
+        
     }
-    /*
+    
     initscr();
     if(has_colors() == FALSE) {
         endwin();
@@ -31,23 +34,24 @@ GameArea::GameArea(){
     gameWindow = newwin(height+2, width+2, 0, 0);
     box(gameWindow, 0, 0);
     refresh();
-    */
+    
 }
 
 GameArea::~GameArea(){
+    endwin();
     _activeTetromino = NULL;
     for(Tetromino* t : _storedTetrominos){
         delete t;
         t = NULL;
     }
     _storedTetrominos.clear();
-    for(string& c : playGrid){
-        c = "";
-    };
+    // for(string& c : playGrid){
+    //     c = "";
+    // };
     playGrid.clear();
 }
 
-void GameArea::Render(){
+void GameArea::DrawStage(){
     for(int c = 0; c < height; c++){
         for(int r = 0; r < width; r++){
             PrintGridBlock(r, c);
@@ -56,14 +60,29 @@ void GameArea::Render(){
     wrefresh(gameWindow);
 }
 
+void GameArea::Start(){
+    Render();
+}
+
 void GameArea::Update(){
-    while(_activeTetromino->GetBlockCoordinates(0)[1] > 0 || _activeTetromino->GetBlockCoordinates(1)[1] > 0 || _activeTetromino->GetBlockCoordinates(2)[1] > 0 || _activeTetromino->GetBlockCoordinates(3)[1] > 0){
-        //thread RenderGraphics(&GameArea::Render, this);
-        //RenderGraphics.join();
-        //Render();
-        this_thread::sleep_for(chrono::milliseconds(_currGameSpeed));
+    while(_activeTetromino->GetBlockCoordinates(0)[1] > 0 && _activeTetromino->GetBlockCoordinates(1)[1] > 0 && _activeTetromino->GetBlockCoordinates(2)[1] > 0 && _activeTetromino->GetBlockCoordinates(3)[1] > 0){
         MoveTetrominoDown();
+        Render();
     }
+
+    // for(int i = 0; i < 18; i++){
+    //     thread RenderGraphics(&GameArea::DrawStage, this);
+    //     RenderGraphics.join();
+    //     //DrawStage();
+    //     //this_thread::sleep_for(chrono::milliseconds(_currGameSpeed));
+    //     MoveTetrominoDown();
+    // }
+}
+
+void GameArea::Render(){
+    thread RenderGraphics(&GameArea::DrawStage, this);
+    RenderGraphics.join();
+    this_thread::sleep_for(chrono::milliseconds(_currGameSpeed));
 }
 
 void GameArea::PrintGridBlock(int r, int c){
@@ -127,4 +146,13 @@ void GameArea::MoveTetrominoDown(){
         playGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
     }
 
+}
+
+bool GameArea::CheckTetrominoCollision(Tetromino*& t){
+    return CheckBlockCollision(t->GetBlockCoordinates(0)) && CheckBlockCollision(t->GetBlockCoordinates(1)) && CheckBlockCollision(t->GetBlockCoordinates(2)) && CheckBlockCollision(t->GetBlockCoordinates(3));
+}
+
+bool GameArea::CheckBlockCollision(array<float, 2> c){
+    return c[0] < width && c[0] >= 0 &&
+           c[1] < height && c[1] >= 0;
 }
