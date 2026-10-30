@@ -34,9 +34,12 @@ class GameArea {
         int width = 10;
         int height = 20;
         int _spawnPoint[2] = {4, 18};
-        int _currGameSpeed = 500;
+        int _gameSpeed = 500;
+        int _currGameSpeed;
         Tetromino* _activeTetromino;
         vector<Tetromino*> _storedTetrominos;
-        vector<string> playGrid;
+        vector<string> colorGrid; // Output Grid that displays the colored tetromino blocks
+        vector<vector<int>> numGrid; // Measures the current state of every tetromino block and is what ultimately determines collision
         WINDOW *gameWindow;
+        
 };
