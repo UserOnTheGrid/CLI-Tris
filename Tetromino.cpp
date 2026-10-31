@@ -38,3 +38,37 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 3> c){
     // _coordinates[2].x = c1[0]; _coordinates[2].y = c1[1];
     // _coordinates[0].x = c1[0]; _coordinates[0].y = c1[1];
 };
+
+void Tetromino::Down(){
+    for(int b = 0; b < _coordinates.size(); b++){
+        _coordinates[b][1] -= 1;
+    }
+}
+
+void Tetromino::Left(){
+    for(int b = 0; b < _coordinates.size(); b++){
+        _coordinates[b][0] -= 1;
+    }
+}
+
+void Tetromino::Right(){
+    for(int b = 0; b < _coordinates.size(); b++){
+        _coordinates[b][0] += 1;
+    }
+}
+
+void Tetromino::SetCoordinates(int b, float x, float y) {
+    _coordinates[b][0] = x;
+    _coordinates[b][1] = y; 
+};
+
+array<float, 2> Tetromino::GetBlockCoordinates(int n){ 
+    try{
+        if(n < 0 || n > 3){
+            throw n;
+        }
+        return _coordinates[n];
+    } catch (int n) {
+        cerr << "ERROR: Tetrominos must have 4 blocks but index " << n << " is referenced." << endl;
+    }
+};

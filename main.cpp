@@ -22,13 +22,16 @@ int main(int argc, char * argv[]) {
 	// wrefresh(win);
 	// getch();
 	// endwin();
-	Tetromino* sample = new Tetromino('T', {-1, 0, 1, 0, 0, -1});
-	GAME_AREA.SetActiveTetromino(sample);
-	GAME_AREA.SpawnTetromino();
 	GAME_AREA.Start();
-	GAME_AREA.Update();
-	delete sample;
-	sample = NULL;
+	for(int i = 0; i < 5; i++){
+		Tetromino* sample = new Tetromino('T', {-1, 0, 1, 0, 0, -1});
+		GAME_AREA.SetActiveTetromino(sample);
+		GAME_AREA.SpawnTetromino();
+		GAME_AREA.Update();
+		delete sample;
+		sample = NULL;
+	}
+
 	endwin();
 	return 0;
 }

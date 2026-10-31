@@ -12,6 +12,12 @@ class GameArea {
     public:
         GameArea();
         ~GameArea();
+
+        GameArea& getInstance(){
+            static GameArea instance;
+            return instance;
+        }
+
         void Render();
         void DrawStage();
         void Start();
@@ -28,7 +34,8 @@ class GameArea {
 
         bool CheckTetrominoCollision(Tetromino*& t);
         bool CheckBlockCollision(array<float, 2> c);
-        bool CheckXCollision(array<float, 2> c);
+        bool CheckLeftCollision(array<float, 2> c);
+        bool CheckRightCollision(array<float, 2> c);
         bool CheckYCollision(array<float, 2> c);
     private:
         int width = 10;

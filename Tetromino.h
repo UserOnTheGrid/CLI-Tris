@@ -8,41 +8,12 @@ class Tetromino{
     public:
         Tetromino(char n, array<array<float, 2>, 3> c);
 
-        void Down(){
-            for(int b = 0; b < _coordinates.size(); b++){
-                _coordinates[b][1] -= 1;
-            }
-        }
+        void Down();
+        void Left();
+        void Right();
 
-        void Left(){
-            for(int b = 0; b < _coordinates.size(); b++){
-                _coordinates[b][0] -= 1;
-            }
-        }
-
-        void Right(){
-            for(int b = 0; b < _coordinates.size(); b++){
-                _coordinates[b][0] += 1;
-            }
-        }
-
-        void SetCoordinates(int b, float x, float y) {
-            _coordinates[b][0] = x;
-            _coordinates[b][1] = y; 
-        };
-
-        array<float, 2> GetBlockCoordinates(int n){ 
-            try{
-                if(n < 0 || n > 3){
-                    throw n;
-                }
-                return _coordinates[n];
-            } catch (int n) {
-                cerr << "ERROR: Tetrominos must have 4 blocks but index " << n << " is referenced." << endl;
-            }
-            
-        
-        };
+        void SetCoordinates(int b, float x, float y);
+        array<float, 2> GetBlockCoordinates(int n);
         
         char GetName() { return _name; };
         char GetColor() { return _color; };

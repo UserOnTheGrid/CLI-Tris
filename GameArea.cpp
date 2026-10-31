@@ -6,15 +6,10 @@ using namespace std;
 
 GameArea::GameArea(){
     for(int r = 0; r < width; r++){
-        string col = "";
-        //vector<char> col;
-        for(int c = 0; c < height; c++){
-            //col += to_string(r);
-            col += "-";
-            //colorGrid.back().push_back('-');
-        }
-        colorGrid.push_back(col);
-        
+        string colorCol(height, '-');
+        vector<int> numCol(height, 0);
+        colorGrid.push_back(colorCol);
+        numGrid.push_back(numCol);
     }
     
     initscr();
@@ -75,18 +70,24 @@ void GameArea::Start(){
 
 void GameArea::Update(){
     // MAIN GAME LOOP:
-    // Listen for player input
-    // Subtract 1 from current time
+    // While timer is still running:
+    //      Listen for player input
     // If time reaches zero: Drop tetromino by 1 space and reset timer
-    while(_activeTetromino->GetBlockCoordinates(0)[1] > 0 && _activeTetromino->GetBlockCoordinates(1)[1] > 0 && _activeTetromino->GetBlockCoordinates(2)[1] > 0 && _activeTetromino->GetBlockCoordinates(3)[1] > 0){
-        if(_currGameSpeed >= 0){
+    // If tetromino collides with stage boundary or other tetromino, stop moving tetromino
+    while(true){
+        for(int s = _currGameSpeed; s >= 0; s--){
             InputDirections();
             this_thread::sleep_for(chrono::microseconds(1000));
-            _currGameSpeed--;
-        } else {
+        }
+        if(CheckYCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckYCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckYCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckYCollision(_activeTetromino->GetBlockCoordinates(3))){
             MoveTetrominoDown();
             Render();
-            _currGameSpeed = _gameSpeed;
+            //_currGameSpeed = _gameSpeed;
+        } else {
+            for(int i = 0; i < 4; i++){
+                numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 2;
+            }
+            break;
         }
     }
 }
@@ -152,19 +153,21 @@ void GameArea::InputDirections(){
 
 void GameArea::MoveTetrominoLeft(){
     // Store the Tetromino's current position, remove the blocks from the game grid, move the Tetromino's position down one space, and print the blocks in the new position
-    if(CheckXCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(3))){
+    if(CheckLeftCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(3))){
         float _currX; float _currY;
         for(int i = 0; i < 4; i++){
             _currX = _activeTetromino->GetBlockCoordinates(i)[0];
             _currY = _activeTetromino->GetBlockCoordinates(i)[1];
     
             colorGrid[_currX][_currY] = '-';
+            numGrid[_currX][_currY] = 0;
         }
     
         _activeTetromino->Left();
     
         for(int i = 0; i < 4; i++){
             colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+            numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 1;
         }
         Render();
     }
@@ -172,19 +175,21 @@ void GameArea::MoveTetrominoLeft(){
 
 void GameArea::MoveTetrominoRight(){
     // Store the Tetromino's current position, remove the blocks from the game grid, move the Tetromino's position down one space, and print the blocks in the new position
-    if(CheckXCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckXCollision(_activeTetromino->GetBlockCoordinates(3))){
+    if(CheckRightCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckRightCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckRightCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckRightCollision(_activeTetromino->GetBlockCoordinates(3))){
         float _currX; float _currY;
         for(int i = 0; i < 4; i++){
             _currX = _activeTetromino->GetBlockCoordinates(i)[0];
             _currY = _activeTetromino->GetBlockCoordinates(i)[1];
     
             colorGrid[_currX][_currY] = '-';
+            numGrid[_currX][_currY] = 0;
         }
     
         _activeTetromino->Right();
     
         for(int i = 0; i < 4; i++){
             colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+            numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 1;
         }
         Render();
     }
@@ -198,12 +203,14 @@ void GameArea::MoveTetrominoDown(){
         _currY = _activeTetromino->GetBlockCoordinates(i)[1];
 
         colorGrid[_currX][_currY] = '-';
+        numGrid[_currX][_currY] = 0;
     }
 
     _activeTetromino->Down();
 
     for(int i = 0; i < 4; i++){
         colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+        numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 1;
     }
 
 }
@@ -213,13 +220,27 @@ bool GameArea::CheckTetrominoCollision(Tetromino*& t){
 }
 
 bool GameArea::CheckBlockCollision(array<float, 2> c){
-    return CheckXCollision(c) && CheckYCollision(c);
+    return CheckLeftCollision(c) && CheckRightCollision(c) && CheckYCollision(c);
 }
 
-bool GameArea::CheckXCollision(array<float, 2> c){
-    return c[0] < width - 1 && c[0] > 0;
+bool GameArea::CheckLeftCollision(array<float, 2> c){
+    if(c[0] > 0){
+        if(numGrid[c[0] - 1][c[1]] <= 1){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool GameArea::CheckRightCollision(array<float, 2> c){
+    if(c[0] < width - 1){
+        if(numGrid[c[0] + 1][c[1]] <= 1){
+            return true;
+        }
+    }
+    return false;
 }
 
 bool GameArea::CheckYCollision(array<float, 2> c){
-    return c[1] < height - 1 && c[1] > 0;
+    return numGrid[c[0]][c[1] - 1] <= 1 && c[1] > 0;
 }
