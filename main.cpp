@@ -3,6 +3,7 @@
 #include <chrono>
 #include <thread>
 #include <array>
+#include <map>
 
 #include "GameArea.h"
 #include "Tetromino.h"
@@ -10,6 +11,17 @@
 using namespace std;
 
 static GameArea GAME_AREA;
+vector<Tetromino> TETROMINO_DICTIONARY = {
+	//				Origin, Child1,  Child2,  Child3
+	Tetromino('I', { 0.5,   0, 1.5,   0, -0.5,    0, -1.5,    0}), // 0 = I
+	Tetromino('J', {   0,   0,   0,   1,   0,    -1,   -1,   -1}), // 1 = J
+	Tetromino('L', {   0,   0,   0,   1,   0,    -1,    1,   -1}), // 2 = L
+	Tetromino('O', {-0.5, 0.5, 0.5, 0.5, 0.5,  -0.5, -0.5, -0.5}), // 3 = O
+	Tetromino('S', {   0, 0.5,   1, 0.5,   0,  -0.5,   -1, -0.5}), // 4 = S
+	Tetromino('T', {   0, 0.5,  -1, 0.5,   1,   0.5,    0, -0.5}), // 5 = T
+	Tetromino('Z', {   0, 0.5,  -1, 0.5,   0,  -0.5,    1, -0.5}), // 6 = Z
+};
+
 
 int main(int argc, char * argv[]) {
 	// initscr();
@@ -23,8 +35,8 @@ int main(int argc, char * argv[]) {
 	// getch();
 	// endwin();
 	GAME_AREA.Start();
-	for(int i = 0; i < 5; i++){
-		Tetromino* sample = new Tetromino('T', {-1, 0, 1, 0, 0, -1});
+	for(int i = 0; i < 7; i++){
+		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(i));
 		GAME_AREA.SetActiveTetromino(sample);
 		GAME_AREA.SpawnTetromino();
 		GAME_AREA.Update();

@@ -6,7 +6,8 @@ using namespace std;
 
 class Tetromino{
     public:
-        Tetromino(char n, array<array<float, 2>, 3> c);
+        Tetromino(char n, array<array<float, 2>, 4> c); // MAIN CONSTRUCTOR
+        Tetromino(const Tetromino& t); // COPY CONSTRUCTOR
 
         void Down();
         void Left();
