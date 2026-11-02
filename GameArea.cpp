@@ -151,9 +151,27 @@ void GameArea::InputDirections(){
 }
 
 void GameArea::CheckLineClears(){
+    vector<int> linesToClear;
     for(int r = 0; r < height; r++){
         if(IsLineFull(r)){
             // Remove line and append column string with new row
+            linesToClear.push_back(r);
+        }
+    }
+
+    // FUTURE: Print the following messages when lines are being cleared
+    // 2 lines clear: Two-in-a-row
+    // 3 lines clear: Three-in-a-row
+    // 4 lines clear: TETRIS
+
+    for(int i = 0; i < linesToClear.size(); i++){
+        // Remove line
+        for(int k = 0; k < width; k++){
+            _numGrid.at(k).erase(_numGrid.begin() + linesToClear.at(i));
+            _numGrid.at(k).push_back(0);
+
+            _colorGrid.at(k).erase(linesToClear.at(i), 1);
+            _colorGrid.at(k)+='-';
         }
     }
 }
