@@ -25,6 +25,8 @@ class GameArea {
         void PrintGridBlock(int r, int c);
         void SpawnTetromino();
         void InputDirections();
+        void CheckLineClears();
+        bool IsLineFull(int i);
 
         void MoveTetrominoLeft();
         void MoveTetrominoRight();

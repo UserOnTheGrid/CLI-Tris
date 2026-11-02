@@ -150,6 +150,24 @@ void GameArea::InputDirections(){
     //napms(100);
 }
 
+void GameArea::CheckLineClears(){
+    for(int r = 0; r < height; r++){
+        if(IsLineFull(r)){
+            // Remove line and append column string with new row
+        }
+    }
+}
+
+// Return true if the line is filled with blocks. Otherwise if an empty space is detected, return false
+bool GameArea::IsLineFull(int i){
+    for(int c = 0; c < width; c++){
+        if(numGrid[c][i] != 0){
+            return false;
+        }
+    }
+    return true;
+}
+
 void GameArea::MoveTetrominoLeft(){
     // Store the Tetromino's current position, remove the blocks from the game grid, move the Tetromino's position down one space, and print the blocks in the new position
     if(CheckLeftCollision(_activeTetromino->GetBlockCoordinates(0)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(1)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(2)) && CheckLeftCollision(_activeTetromino->GetBlockCoordinates(3))){
