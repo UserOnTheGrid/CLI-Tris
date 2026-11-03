@@ -12,7 +12,7 @@ using namespace std;
 
 static GameArea GAME_AREA;
 vector<Tetromino> TETROMINO_DICTIONARY = {
-	//				Origin, Child1,  Child2,  Child3
+	//				   Origin,   Child1,     Child2,     Child3
 	Tetromino('I', { 0.5,   0, 1.5,   0, -0.5,    0, -1.5,    0}), // 0 = I
 	Tetromino('J', {   0,   0,   0,   1,   0,    -1,   -1,   -1}), // 1 = J
 	Tetromino('L', {   0,   0,   0,   1,   0,    -1,    1,   -1}), // 2 = L
@@ -35,8 +35,9 @@ int main(int argc, char * argv[]) {
 	// getch();
 	// endwin();
 	GAME_AREA.Start();
-	for(int i = 0; i < 7; i++){
-		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(i));
+	for(int i = 0; i < 50; i++){
+		int randomIndex = rand() % TETROMINO_DICTIONARY.size();
+		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(randomIndex));
 		GAME_AREA.SetActiveTetromino(sample);
 		GAME_AREA.SpawnTetromino();
 		GAME_AREA.Update();

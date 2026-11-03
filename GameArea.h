@@ -43,7 +43,7 @@ class GameArea {
         int width = 10;
         int height = 20;
         int _spawnPoint[2] = {4, 18};
-        int _gameSpeed = 500;
+        int _gameSpeed = 400;
         int _currGameSpeed;
         Tetromino* _activeTetromino;
         vector<Tetromino*> _storedTetrominos;

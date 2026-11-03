@@ -26,6 +26,7 @@ GameArea::GameArea(){
     init_pair(5, COLOR_WHITE, COLOR_GREEN); // S
     init_pair(6, COLOR_WHITE, COLOR_RED); // Z
     init_pair(7, COLOR_WHITE, COLOR_MAGENTA); // T
+    init_pair(8, COLOR_WHITE, COLOR_WHITE); // T
     gameWindow = newwin(height+2, width+2, 0, 0);
     box(gameWindow, 0, 0);
 
@@ -87,6 +88,7 @@ void GameArea::Update(){
             for(int i = 0; i < 4; i++){
                 numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 2;
             }
+            CheckLineClears();
             break;
         }
     }
@@ -121,13 +123,16 @@ void GameArea::PrintGridBlock(int r, int c){
         case 'M':
             cp = 7;
             break;
+        case 'W':
+            cp = 8;
+            break;
         default:
             break;
     }
     wattron(gameWindow, COLOR_PAIR(cp));
+    mvwprintw(gameWindow, c + 1, r + 1, " "); // Without characters
     //mvwprintw(gameWindow, c + 1, r + 1, "%c", colorGrid[r][height - c - 1]); // With literal characters
-    //mvwprintw(gameWindow, c + 1, r + 1, " "); // Without characters
-    mvwprintw(gameWindow, c + 1, r + 1, "%i", numGrid[r][height - c - 1]); // With numbers
+    //mvwprintw(gameWindow, c + 1, r + 1, "%i", numGrid[r][height - c - 1]); // With numbers
     wattroff(gameWindow, COLOR_PAIR(cp));
 }
 
@@ -159,27 +164,43 @@ void GameArea::CheckLineClears(){
         }
     }
 
+    // If there are no rows to clear, stop the method's flow of control
+    if(linesToClear.empty()){
+        return;
+    }
+
     // FUTURE: Print the following messages when lines are being cleared
     // 2 lines clear: Two-in-a-row
     // 3 lines clear: Three-in-a-row
     // 4 lines clear: TETRIS
 
+    for(int c = 0; c < width; c++){
+        for(int i = 0; i < linesToClear.size(); i++){
+            colorGrid.at(c).at(linesToClear.at(i)) = 'W';
+        }
+        Render();
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+
     for(int i = 0; i < linesToClear.size(); i++){
         // Remove line
-        for(int k = 0; k < width; k++){
-            _numGrid.at(k).erase(_numGrid.begin() + linesToClear.at(i));
-            _numGrid.at(k).push_back(0);
+        for(int c = 0; c < width; c++){
+            vector<int>& currCol = numGrid.at(c);
+            currCol.erase(currCol.begin() + linesToClear.at(i));
+            currCol.push_back(0);
 
-            _colorGrid.at(k).erase(linesToClear.at(i), 1);
-            _colorGrid.at(k)+='-';
+            colorGrid.at(c).erase(linesToClear.at(i), 1);
+            colorGrid.at(c)+='-';
         }
     }
+    Render();
+    this_thread::sleep_for(chrono::milliseconds(500));
 }
 
 // Return true if the line is filled with blocks. Otherwise if an empty space is detected, return false
 bool GameArea::IsLineFull(int i){
     for(int c = 0; c < width; c++){
-        if(numGrid[c][i] != 0){
+        if(numGrid[c][i] == 0){
             return false;
         }
     }
