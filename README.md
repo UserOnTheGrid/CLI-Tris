@@ -16,6 +16,16 @@ The first version of CLI-Tris includes all of the essential features of the orig
 - **Number Grid**: This special grid determines the collision of the Tetromino by determining the individual state of each block, with 0 being no block, 1 being active, and 2 being inactive (Collision-enabled)
 # Overview
 CLI-Tris is a C++-build TUI Tetris port made specifically to run on kernel applications. In this application, the user tries to clear as many lines as possible using Tetrominos as they fall faster. The application ends when the grid is filled with Tetrominos.
+# Use Cases
+# Use Case 1: Render Game Grid
+- Actors: GameArea script
+- Outcome: Print the current frame of the game grid
+**Typical Course of Events**:
+1. After every couple of milliseconds, call the Render() function.
+2. Render() creates a new thread that draws the current grid frame.
+3. Referencing the characters of the Color Grid, print each grid space as a colored space (if a block is there) or black otherwise.
+4. Rendering thread is joined to the main thread.
+5. Repeat rendering until the game is over (Game grid is filled up with blocks).
 # Sources
 - Wikipedia (For Numerical Info)
 - [The MIT Press Reader](https://thereader.mitpress.mit.edu/the-bizarre-murky-history-of-soviet-born-tetris/)
