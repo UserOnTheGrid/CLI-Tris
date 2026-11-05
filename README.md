@@ -82,6 +82,16 @@ CLI-Tris is a C++-build TUI Tetris port made specifically to run on kernel appli
   4. Overlap above: One space down.
   5. If there is something in the opposite direction, do not perform the rotation.
 
+# Controls
+- Left and Right Arrow Keys: Move Tetromino left or right
+- Down Arrow Key: Move Tetromino down (Soft Drop)
+- A and D Keys: Rotate Tetromino Counter-Clockwise or Clockwise
+- P Key: Pause Game
+
+# Future Plans
+- Add Hard Dropping
+- Add T-Spins
+- Add Multiplayer
 
 # Sources
 - Wikipedia (For Numerical Info)
