@@ -34,6 +34,8 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 4> c){
     SetCoordinates(2, c[2][0], c[2][1]);
     SetCoordinates(3, c[3][0], c[3][1]);
 
+    _rotationSprites[0] = _coordinates;
+
     // _coordinates[1].x = c1[0]; _coordinates[1].y = c1[1];
     // _coordinates[2].x = c1[0]; _coordinates[2].y = c1[1];
     // _coordinates[0].x = c1[0]; _coordinates[0].y = c1[1];
@@ -94,6 +96,18 @@ void Tetromino::Right(){
     }
 }
 
+void Tetromino::Clockwise(){
+    for(int b = 0; b < 4; b++){
+        _coordinates[b] = FlipCoordinates(_coordinates[b]);
+        _coordinates[b][0] * -1;
+        _coordinates[b][1] * -1;
+    }
+}
+
+void Tetromino::CounterClockwise(){
+
+}
+
 void Tetromino::SetCoordinates(int b, float x, float y) {
     _coordinates[b][0] = x;
     _coordinates[b][1] = y; 
@@ -109,3 +123,10 @@ array<float, 2> Tetromino::GetBlockCoordinates(int n){
         cerr << "ERROR: Tetrominos must have 4 blocks but index " << n << " is referenced." << endl;
     }
 };
+
+array<float, 2> FlipCoordinates(array<float, 2> b){
+    float temp = b[0];
+    b[0] = b[1];
+    b[1] = temp;
+    return b;
+}

@@ -13,8 +13,12 @@ class Tetromino{
         void Left();
         void Right();
 
+        void Clockwise(); // Rotate Right
+        void CounterClockwise(); // Rotate Left
+
         void SetCoordinates(int b, float x, float y);
         array<float, 2> GetBlockCoordinates(int n);
+        array<float, 2> FlipCoordinates(array<float, 2> b);
         
         char GetName() { return _name; };
         char GetColor() { return _color; };
@@ -23,5 +27,5 @@ class Tetromino{
         char _color = 'R';
         array<array<float, 2>, 4> _coordinates; // First index - Current Block; Second index - (x,y) coordinates
         // Origin is the first block at index 0, and the other 3 blocks are children of it
-        u_int8_t rotation = 0; // Number of rotation sprites: 4
+        array<array<array<float, 2>, 4>, 4> _rotationSprites; // Number of rotation sprites: 4
 };
