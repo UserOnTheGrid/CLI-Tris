@@ -36,6 +36,24 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 4> c){
 
     _rotationSprites[0] = _coordinates;
 
+    for(int r = 1; r < 4; r++){
+        _rotationSprites[r] = _rotationSprites[r-1]; // Get previous rotation sprite
+        for(int b = 0; b < 4; b++){
+            float c_x = _rotationSprites[r][b][0];
+            float c_y = _rotationSprites[r][b][1];
+            float temp = c_x;
+            if(c_x <= 0.0){
+                c_x = -c_y;
+                c_y = temp;
+            } else {
+                c_x = c_y
+                c_y = -temp;
+            }
+            _rotationSprites[r][b][0] = c_x;
+            _rotationSprites[r][b][1] = c_y;
+        }
+    }
+
     // _coordinates[1].x = c1[0]; _coordinates[1].y = c1[1];
     // _coordinates[2].x = c1[0]; _coordinates[2].y = c1[1];
     // _coordinates[0].x = c1[0]; _coordinates[0].y = c1[1];
