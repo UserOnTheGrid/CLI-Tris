@@ -42,12 +42,18 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 4> c){
             float c_x = _rotationSprites[r][b][0];
             float c_y = _rotationSprites[r][b][1];
             float temp = c_x;
-            if(c_x <= 0.0){
-                c_x = -c_y;
-                c_y = temp;
-            } else {
-                c_x = c_y
-                c_y = -temp;
+            if(c_x > 0.0 && c_y > 0.0){ // Quadrant I - Quadrant II
+                c_x = c_y;
+                c_y = temp * -1;
+            } else if (c_x > 0.0 && c_y < 0.0){ // Quadrant II - Quadrant III
+                c_x = c_y * -1;
+                c_y = temp * -1;
+            } else if (c_x < 0.0 && c_y < 0.0){ // Quadrant III - Quadrant IV
+                c_x = c_y * -1;
+                c_y = temp * -1;
+            } else if (c_x < 0.0 && c_y > 0.0){ // Quadrant IV - Quadrant I
+                c_x = c_y;
+                c_y = temp * -1;
             }
             _rotationSprites[r][b][0] = c_x;
             _rotationSprites[r][b][1] = c_y;
@@ -88,12 +94,13 @@ Tetromino::Tetromino(const Tetromino& t){
             break;
     }
 
-    auto& c = t._coordinates;
+    _coordinates = t._coordinates;
+    _rotationSprites = t._rotationSprites;
 
-    SetCoordinates(0, c[0][0], c[0][1]);
-    SetCoordinates(1, c[1][0], c[1][1]);
-    SetCoordinates(2, c[2][0], c[2][1]);
-    SetCoordinates(3, c[3][0], c[3][1]);
+    // SetCoordinates(0, c[0][0], c[0][1]);
+    // SetCoordinates(1, c[1][0], c[1][1]);
+    // SetCoordinates(2, c[2][0], c[2][1]);
+    // SetCoordinates(3, c[3][0], c[3][1]);
 }
 
 void Tetromino::Down(){
@@ -115,15 +122,48 @@ void Tetromino::Right(){
 }
 
 void Tetromino::Clockwise(){
-    for(int b = 0; b < 4; b++){
-        _coordinates[b] = FlipCoordinates(_coordinates[b]);
-        _coordinates[b][0] * -1;
-        _coordinates[b][1] * -1;
+    _currRotationIndex++;
+    if(_currRotationIndex >= 4){
+        _currRotationIndex = 0;
     }
+
+    for(int b = 0; b < 4; b++){
+        _coordinates[b][0] += _rotationSprites[_currRotationIndex][b][0];
+        _coordinates[b][1] += _rotationSprites[_currRotationIndex][b][1];
+    }
+    
+    // for(int b = 0; b < 4; b++){
+    //     float c_x = _coordinates[b][0];
+    //     float c_y = _coordinates[b][1];
+    //     float temp = c_x;
+    //     if(c_x >= 0.0 && c_y >= 0.0){ // Quadrant I - Quadrant II
+    //         c_x = c_y;
+    //         c_y = temp * -1;
+    //     } else if (c_x >= 0.0 && c_y < 0.0){ // Quadrant II - Quadrant III
+    //         c_x = c_y * -1;
+    //         c_y = temp * -1;
+    //     } else if (c_x < 0.0 && c_y < 0.0){ // Quadrant III - Quadrant IV
+    //         c_x = c_y * -1;
+    //         c_y = temp * -1;
+    //     } else if (c_x < 0.0 && c_y >= 0.0){ // Quadrant IV - Quadrant I
+    //         c_x = c_y;
+    //         c_y = temp * -1;
+    //     }
+    //     _coordinates[b][0] = c_x;
+    //     _coordinates[b][1] = c_y;
+    // }
 }
 
 void Tetromino::CounterClockwise(){
-
+    _currRotationIndex--;
+    if(_currRotationIndex < 0){
+        _currRotationIndex = 3;
+    }
+    
+    for(int b = 0; b < 4; b++){
+        _coordinates[b][0] += _rotationSprites[_currRotationIndex][b][0];
+        _coordinates[b][1] += _rotationSprites[_currRotationIndex][b][1];
+    }
 }
 
 void Tetromino::SetCoordinates(int b, float x, float y) {
@@ -142,7 +182,7 @@ array<float, 2> Tetromino::GetBlockCoordinates(int n){
     }
 };
 
-array<float, 2> FlipCoordinates(array<float, 2> b){
+array<float, 2> Tetromino::FlipCoordinates(array<float, 2> b){
     float temp = b[0];
     b[0] = b[1];
     b[1] = temp;

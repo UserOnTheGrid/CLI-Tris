@@ -35,9 +35,9 @@ int main(int argc, char * argv[]) {
 	// getch();
 	// endwin();
 	GAME_AREA.Start();
-	for(int i = 0; i < 50; i++){
+	for(int i = 0; i < 1; i++){
 		int randomIndex = rand() % TETROMINO_DICTIONARY.size();
-		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(randomIndex));
+		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(0));
 		GAME_AREA.SetActiveTetromino(sample);
 		GAME_AREA.SpawnTetromino();
 		GAME_AREA.Update();

@@ -149,6 +149,8 @@ void GameArea::InputDirections(){
     switch(n){
         case KEY_LEFT: MoveTetrominoLeft(); break;
         case KEY_RIGHT: MoveTetrominoRight(); break;
+        case 'a': RotateTetrominoClockwise(); break;
+        case 'd': RotateTetrominoCounterClockwise(); break;
         case KEY_DOWN: MoveTetrominoDown(); break;
         default: break;
     }
@@ -272,6 +274,44 @@ void GameArea::MoveTetrominoDown(){
         Render();
     }
 
+}
+
+void GameArea::RotateTetrominoClockwise(){
+    float _currX; float _currY;
+    for(int i = 0; i < 4; i++){
+        _currX = _activeTetromino->GetBlockCoordinates(i)[0];
+        _currY = _activeTetromino->GetBlockCoordinates(i)[1];
+
+        colorGrid[_currX][_currY] = '-';
+        numGrid[_currX][_currY] = 0;
+    }
+
+    _activeTetromino->Clockwise();
+
+    for(int i = 0; i < 4; i++){
+        colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+        numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 1;
+    }
+    Render();
+}
+
+void GameArea::RotateTetrominoCounterClockwise(){
+    float _currX; float _currY;
+    for(int i = 0; i < 4; i++){
+        _currX = _activeTetromino->GetBlockCoordinates(i)[0];
+        _currY = _activeTetromino->GetBlockCoordinates(i)[1];
+
+        colorGrid[_currX][_currY] = '-';
+        numGrid[_currX][_currY] = 0;
+    }
+
+    _activeTetromino->CounterClockwise();
+
+    for(int i = 0; i < 4; i++){
+        colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
+        numGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = 1;
+    }
+    Render();
 }
 
 bool GameArea::CheckTetrominoCollision(Tetromino*& t){

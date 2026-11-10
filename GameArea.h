@@ -32,6 +32,9 @@ class GameArea {
         void MoveTetrominoRight();
         void MoveTetrominoDown();
 
+        void RotateTetrominoClockwise();
+        void RotateTetrominoCounterClockwise();
+
         void SetActiveTetromino(Tetromino*& t){ _activeTetromino = t; };
 
         bool CheckTetrominoCollision(Tetromino*& t);
