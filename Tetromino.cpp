@@ -34,13 +34,12 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 4> c){
     SetCoordinates(2, c[2][0], c[2][1]);
     SetCoordinates(3, c[3][0], c[3][1]);
 
-    _rotationSprites[0] = _coordinates;
+    array<array<float, 2>, 4> rotationCoordinates = _coordinates;
 
-    for(int r = 1; r < 4; r++){
-        _rotationSprites[r] = _rotationSprites[r-1]; // Get previous rotation sprite
+    for(int r = 0; r < 4; r++){
         for(int b = 0; b < 4; b++){
-            float c_x = _rotationSprites[r][b][0];
-            float c_y = _rotationSprites[r][b][1];
+            float c_x = rotationCoordinates[b][0];
+            float c_y = rotationCoordinates[b][1];
             float temp = c_x;
             if(c_x > 0.0 && c_y > 0.0){ // Quadrant I - Quadrant II
                 c_x = c_y;
@@ -55,8 +54,12 @@ Tetromino::Tetromino(char n, array<array<float, 2>, 4> c){
                 c_x = c_y;
                 c_y = temp * -1;
             }
-            _rotationSprites[r][b][0] = c_x;
-            _rotationSprites[r][b][1] = c_y;
+            
+            _rotations[r][b][0] = c_x - rotationCoordinates[b][0];
+            _rotations[r][b][1] = c_y - rotationCoordinates[b][1];
+            
+            rotationCoordinates[b][0] = c_x;
+            rotationCoordinates[b][1] = c_y;
         }
     }
 
@@ -95,7 +98,7 @@ Tetromino::Tetromino(const Tetromino& t){
     }
 
     _coordinates = t._coordinates;
-    _rotationSprites = t._rotationSprites;
+    _rotations = t._rotations;
 
     // SetCoordinates(0, c[0][0], c[0][1]);
     // SetCoordinates(1, c[1][0], c[1][1]);
@@ -122,14 +125,14 @@ void Tetromino::Right(){
 }
 
 void Tetromino::Clockwise(){
+    for(int b = 0; b < 4; b++){
+        _coordinates[b][0] += _rotations[_currRotationIndex][b][0];
+        _coordinates[b][1] += _rotations[_currRotationIndex][b][1];
+    }
+
     _currRotationIndex++;
     if(_currRotationIndex >= 4){
         _currRotationIndex = 0;
-    }
-
-    for(int b = 0; b < 4; b++){
-        _coordinates[b][0] += _rotationSprites[_currRotationIndex][b][0];
-        _coordinates[b][1] += _rotationSprites[_currRotationIndex][b][1];
     }
     
     // for(int b = 0; b < 4; b++){
