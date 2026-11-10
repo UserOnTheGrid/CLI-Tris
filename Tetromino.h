@@ -27,6 +27,6 @@ class Tetromino{
         char _color = 'R';
         array<array<float, 2>, 4> _coordinates; // First index - Current Block; Second index - (x,y) coordinates
         // Origin is the first block at index 0, and the other 3 blocks are children of it
-        array<array<array<float, 2>, 4>, 4> _rotationSprites; // Number of rotation sprites: 4
+        array<array<array<float, 2>, 4>, 4> _rotations; // Number of rotation sprites: 4
         int _currRotationIndex = 0;
 };
