@@ -67,8 +67,6 @@ void GameArea::Start(){
     //this_thread::sleep_for(chrono::milliseconds(_currGameSpeed));
 }
 
-// TODO: Make input-tracking independent of Tetromino drop delay 
-
 void GameArea::Update(){
     // MAIN GAME LOOP:
     // While timer is still running:
@@ -130,7 +128,11 @@ void GameArea::PrintGridBlock(int r, int c){
             break;
     }
     wattron(gameWindow, COLOR_PAIR(cp));
-    mvwprintw(gameWindow, c + 1, r + 1, " "); // Without characters
+    if(numGrid[r][height - c - 1] == 0){
+        mvwprintw(gameWindow, c + 1, r + 1, "."); // Without characters
+    } else {
+        mvwprintw(gameWindow, c + 1, r + 1, " "); // Without characters
+    }
     //mvwprintw(gameWindow, c + 1, r + 1, "%c", colorGrid[r][height - c - 1]); // With literal characters
     //mvwprintw(gameWindow, c + 1, r + 1, "%i", numGrid[r][height - c - 1]); // With numbers
     wattroff(gameWindow, COLOR_PAIR(cp));
@@ -149,8 +151,8 @@ void GameArea::InputDirections(){
     switch(n){
         case KEY_LEFT: MoveTetrominoLeft(); break;
         case KEY_RIGHT: MoveTetrominoRight(); break;
-        case 'a': RotateTetrominoClockwise(); break;
-        case 'd': RotateTetrominoCounterClockwise(); break;
+        case 'a': RotateTetrominoCounterClockwise(); break;
+        case 'd': RotateTetrominoClockwise(); break;
         case KEY_DOWN: MoveTetrominoDown(); break;
         default: break;
     }
@@ -184,17 +186,30 @@ void GameArea::CheckLineClears(){
         this_thread::sleep_for(chrono::milliseconds(100));
     }
 
-    for(int i = 0; i < linesToClear.size(); i++){
-        // Remove line
+    while(!linesToClear.empty()){
+        int i = linesToClear.back();
         for(int c = 0; c < width; c++){
             vector<int>& currCol = numGrid.at(c);
-            currCol.erase(currCol.begin() + linesToClear.at(i));
+            currCol.erase(currCol.begin() + i);
             currCol.push_back(0);
 
-            colorGrid.at(c).erase(linesToClear.at(i), 1);
+            colorGrid.at(c).erase(i, 1);
             colorGrid.at(c)+='-';
         }
+        linesToClear.pop_back();
     }
+
+    // for(int i = 0; i < linesToClear.size(); i++){
+    //     // Remove line
+    //     for(int c = 0; c < width; c++){
+    //         vector<int>& currCol = numGrid.at(c);
+    //         currCol.erase(currCol.begin() + linesToClear.at(i));
+    //         currCol.push_back(0);
+
+    //         colorGrid.at(c).erase(linesToClear.at(i), 1);
+    //         colorGrid.at(c)+='-';
+    //     }
+    // }
     Render();
     this_thread::sleep_for(chrono::milliseconds(500));
 }

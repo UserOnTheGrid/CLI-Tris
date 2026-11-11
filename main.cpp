@@ -24,6 +24,7 @@ vector<Tetromino> TETROMINO_DICTIONARY = {
 
 
 int main(int argc, char * argv[]) {
+	srand(time(0));
 	// initscr();
 	// WINDOW *win = newwin(15, 30, 0, 0);
 	// refresh();
@@ -35,9 +36,9 @@ int main(int argc, char * argv[]) {
 	// getch();
 	// endwin();
 	GAME_AREA.Start();
-	for(int i = 0; i < 1; i++){
+	for(int i = 0; i < 50; i++){
 		int randomIndex = rand() % TETROMINO_DICTIONARY.size();
-		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(0));
+		Tetromino* sample = new Tetromino(TETROMINO_DICTIONARY.at(randomIndex));
 		GAME_AREA.SetActiveTetromino(sample);
 		GAME_AREA.SpawnTetromino();
 		GAME_AREA.Update();
