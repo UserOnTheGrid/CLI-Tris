@@ -87,25 +87,28 @@ Tetromino::Tetromino(const Tetromino& t){
     _rotations = t._rotations;
 }
 
-void Tetromino::Down(){
+array<array<float, 2>, 4> Tetromino::Down(){
     for(int b = 0; b < _coordinates.size(); b++){
         _coordinates[b][1] -= 1;
     }
+    return _coordinates;
 }
 
-void Tetromino::Left(){
+array<array<float, 2>, 4> Tetromino::Left(){
     for(int b = 0; b < _coordinates.size(); b++){
         _coordinates[b][0] -= 1;
     }
+    return _coordinates;
 }
 
-void Tetromino::Right(){
+array<array<float, 2>, 4> Tetromino::Right(){
     for(int b = 0; b < _coordinates.size(); b++){
         _coordinates[b][0] += 1;
     }
+    return _coordinates;
 }
 
-void Tetromino::Clockwise(){
+array<array<float, 2>, 4> Tetromino::Clockwise(){
     _currRotationIndex++;
     if(_currRotationIndex >= 4){
         _currRotationIndex = 0;
@@ -136,9 +139,10 @@ void Tetromino::Clockwise(){
     //     _coordinates[b][0] = c_x;
     //     _coordinates[b][1] = c_y;
     // }
+    return _coordinates;
 }
 
-void Tetromino::CounterClockwise(){
+array<array<float, 2>, 4> Tetromino::CounterClockwise(){
     for(int b = 0; b < 4; b++){
         _coordinates[b][0] -= _rotations[_currRotationIndex][b][0];
         _coordinates[b][1] -= _rotations[_currRotationIndex][b][1];
@@ -148,6 +152,7 @@ void Tetromino::CounterClockwise(){
     if(_currRotationIndex < 0){
         _currRotationIndex = 3;
     }
+    return _coordinates;
 }
 
 void Tetromino::SetCoordinates(int b, float x, float y) {
