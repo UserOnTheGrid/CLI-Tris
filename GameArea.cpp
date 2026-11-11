@@ -291,6 +291,11 @@ void GameArea::MoveTetrominoDown(){
 
 }
 
+// TODO: Check if Tetromino will collide after rotation
+// If colliding on the right: Move it to the left
+// If colliding on the left: Move it to the right
+// If colliding on both sides: Do not perform rotation
+
 void GameArea::RotateTetrominoClockwise(){
     float _currX; float _currY;
     for(int i = 0; i < 4; i++){
@@ -302,6 +307,14 @@ void GameArea::RotateTetrominoClockwise(){
     }
 
     _activeTetromino->Clockwise();
+
+    if(CheckRightCollision(_activeTetromino->GetBlockCoordinates(0)) || CheckRightCollision(_activeTetromino->GetBlockCoordinates(1)) || CheckRightCollision(_activeTetromino->GetBlockCoordinates(2)) || CheckRightCollision(_activeTetromino->GetBlockCoordinates(3))){
+        _activeTetromino->Left();
+    }
+
+    if(CheckLeftCollision(_activeTetromino->GetBlockCoordinates(0)) || CheckLeftCollision(_activeTetromino->GetBlockCoordinates(1)) || CheckLeftCollision(_activeTetromino->GetBlockCoordinates(2)) || CheckLeftCollision(_activeTetromino->GetBlockCoordinates(3))){
+        _activeTetromino->Right();
+    }
 
     for(int i = 0; i < 4; i++){
         colorGrid[_activeTetromino->GetBlockCoordinates(i)[0]][_activeTetromino->GetBlockCoordinates(i)[1]] = _activeTetromino->GetColor();
