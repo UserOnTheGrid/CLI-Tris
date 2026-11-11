@@ -9,12 +9,12 @@ class Tetromino{
         Tetromino(char n, array<array<float, 2>, 4> c); // MAIN CONSTRUCTOR
         Tetromino(const Tetromino& t); // COPY CONSTRUCTOR
 
-        void Down();
-        void Left();
-        void Right();
+        array<array<float, 2>, 4> Down();
+        array<array<float, 2>, 4> Left();
+        array<array<float, 2>, 4> Right();
 
-        void Clockwise(); // Rotate Right
-        void CounterClockwise(); // Rotate Left
+        array<array<float, 2>, 4> Clockwise(); // Rotate Right
+        array<array<float, 2>, 4> CounterClockwise(); // Rotate Left
 
         void SetCoordinates(int b, float x, float y);
         array<float, 2> GetBlockCoordinates(int n);
